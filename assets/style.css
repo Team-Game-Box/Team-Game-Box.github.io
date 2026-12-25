@@ -208,15 +208,14 @@ h1 {
   padding: 0 0 0 1.5rem;
   list-style: none;
 }
-/* the rail */
-.map-line ol::before {
+/* the rail: from each station to the next one, so nothing sticks out after the last */
+.map-line li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 0.7rem;
-  bottom: 0.7rem;
+  left: calc(-1.5rem + 5px);
+  top: 1.2rem;
+  bottom: -0.9rem;
   width: 4px;
-  border-radius: 2px;
   background: var(--c);
 }
 .map-line li { position: relative; margin: 0; }
@@ -224,7 +223,8 @@ h1 {
 .map-line li::before {
   content: "";
   position: absolute;
-  left: -1.5rem;
+  z-index: 1;
+  left: calc(-1.5rem - 3px);
   top: 0.55rem;
   width: 14px;
   height: 14px;
@@ -314,7 +314,8 @@ h1 {
 .station::before {
   content: "";
   position: absolute;
-  left: calc(-2.25rem + 3px);
+  /* Center on the line: 11px from the edge of .line, minus half of 24px and the card border. */
+  left: calc(-2.25rem - 2px);
   top: 1.5rem;
   width: 16px;
   height: 16px;
@@ -372,6 +373,7 @@ h1 {
 .copy[data-copied] .done { visibility: visible; }
 .code pre { padding-right: 8rem; }
 
+.station .links { max-width: none; padding: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
 .links li { margin: 0; }
 .links a { font-weight: 600; }
@@ -436,9 +438,9 @@ footer p { margin: 0.25rem 0; }
   .wrap { padding: 0 1rem; }
   .map { grid-template-columns: 1fr; padding: 1rem; margin-bottom: 2rem; }
   .line { padding-left: 1.75rem; }
-  .line::before { left: 5px; width: 5px; }
+  .line::before { left: 5px; }
   .station { padding: 1rem 0.9rem 0.8rem; }
-  .station::before { left: calc(-1.75rem + 1px); width: 14px; height: 14px; border-width: 3px; top: 1.35rem; }
+  .station::before { left: calc(-1.75rem - 3px); width: 14px; height: 14px; border-width: 3px; top: 1.35rem; }
   .line > header h2 { font-size: 1.35rem; }
   .code pre { font-size: 0.8rem; }
 }
