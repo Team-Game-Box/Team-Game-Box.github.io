@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TGB guide: what you can build and where to start</title>
+<meta name="description" content="A map of Team Game Box: pick what you want to do (make a game, hand it to an AI agent, use rooms, storage, leaderboards, avatars, the catalog) and follow the route.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://team-game-box.github.io/">
+<link rel="alternate" hreflang="en" href="https://team-game-box.github.io/">
+<link rel="alternate" hreflang="ru" href="https://team-game-box.github.io/ru/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TGB guide: what you can build and where to start">
+<meta property="og:description" content="A map of Team Game Box: pick what you want to do and follow the route.">
+<meta property="og:url" content="https://team-game-box.github.io/">
+<meta property="og:image" content="https://team-game-box.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tgb-guide-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" type="module" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">Team Game Box</a>
+    <a class="btn" href="ru/" hreflang="ru" lang="ru">RU</a>
+    <button class="btn theme" type="button" aria-label="Switch light or dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">Guide to TGB</p>
+      <h1>Find your way around TGB</h1>
+      <p class="lead">TGB gives browser games rooms, players, shared state, storage and leaderboards, with no game server of your own. This page is a map: say what you want to do, and it shows what to use and where to go next.</p>
+
+      <div class="start">
+        <p class="start-label" id="start-label">Where are you starting from?</p>
+        <div class="start-buttons" role="group" aria-labelledby="start-label">
+          <button class="btn" type="button" aria-pressed="false" data-prefix="Your route:" data-route="template rooms design storage publish catalog">I have an idea</button>
+          <button class="btn" type="button" aria-pressed="false" data-prefix="Your route:" data-route="sdk rooms screen storage publish dashboard">I already have a game</button>
+          <button class="btn" type="button" aria-pressed="false" data-prefix="Your route:" data-route="agent template design publish">I want an AI agent to build it</button>
+        </div>
+        <p class="route-text" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <nav class="map" aria-label="Map of the guide">
+      <div class="map-line l1">
+        <h2>Start</h2>
+        <ol>
+          <li><a class="st" href="#play"><span class="step"></span><span class="name">Play a finished game</span></a></li>
+          <li><a class="st" href="#template"><span class="step"></span><span class="name">Start from the template</span></a></li>
+          <li><a class="st" href="#agent"><span class="step"></span><span class="name">Hand it to an AI agent</span></a></li>
+          <li><a class="st" href="#sdk"><span class="step"></span><span class="name">Add the SDK to your game</span></a></li>
+        </ol>
+      </div>
+      <div class="map-line l2">
+        <h2>Play together</h2>
+        <ol>
+          <li><a class="st" href="#rooms"><span class="step"></span><span class="name">Rooms and shared state</span></a></li>
+          <li><a class="st" href="#screen"><span class="step"></span><span class="name">Big screen and phones</span></a></li>
+          <li><a class="st" href="#design"><span class="step"></span><span class="name">Design within the limits</span></a></li>
+        </ol>
+      </div>
+      <div class="map-line l3">
+        <h2>Remember</h2>
+        <ol>
+          <li><a class="st" href="#storage"><span class="step"></span><span class="name">Store data</span></a></li>
+          <li><a class="st" href="#leaderboards"><span class="step"></span><span class="name">Records and leaderboards</span></a></li>
+          <li><a class="st" href="#avatars"><span class="step"></span><span class="name">Avatars from a nickname</span></a></li>
+        </ol>
+      </div>
+      <div class="map-line l4">
+        <h2>Ship</h2>
+        <ol>
+          <li><a class="st" href="#publish"><span class="step"></span><span class="name">Put it online</span></a></li>
+          <li><a class="st" href="#dashboard"><span class="step"></span><span class="name">Manage it in the dashboard</span></a></li>
+          <li><a class="st" href="#catalog"><span class="step"></span><span class="name">List it in the catalog</span></a></li>
+          <li><a class="st" href="#status"><span class="step"></span><span class="name">Check the status</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ===== Line 1: Start ===== -->
+    <section class="line l1" aria-labelledby="line-start">
+      <header>
+        <h2 id="line-start"><span>Line 1</span>Start</h2>
+        <p>Pick the way in that fits what you have today.</p>
+      </header>
+
+      <article class="station" id="play">
+        <h3>Play a finished game</h3>
+        <p>The quickest way to see what TGB does is to play something built on it. Both games below have no server of their own: rooms, players and state come from TGB.</p>
+        <ul>
+          <li><strong>Mafia</strong> for 4 to 16 players: an automatic narrator, a town chat, a secret chat for the mafia.</li>
+          <li><strong>Croco</strong>: draw and guess with friends.</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/games/mafia/">Play Mafia</a></li>
+          <li><a href="https://croco.kovalev.app/">Play Croco</a></li>
+          <li><a href="https://tgb.kovalev.app/games/">Game catalog</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="template">
+        <h3>Start from the template</h3>
+        <p>A working multiplayer game (Fastest Finger) with Vite and TypeScript. One command registers your game on TGB and saves the keys. Open it in two browser windows and you are already playing against yourself. Needs Node.js 20+.</p>
+        <div class="code">
+<pre><code>pnpm dlx degit Team-Game-Box/template my-game
+cd my-game
+pnpm install
+pnpm register "My Game"   <span class="c"># registers the game, saves the keys</span>
+pnpm dev                  <span class="c"># http://localhost:5173</span></code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/Team-Game-Box/template">Template repository</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk/">SDK: getting started</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="agent">
+        <h3>Hand it to an AI agent</h3>
+        <p>The template already holds what an agent needs. <code>AGENTS.md</code> is for Codex, Cursor and others. <code>CLAUDE.md</code> and a skill are for Claude Code. A small MCP server in the project (<code>pnpm mcp</code>) gives the agent the docs, your game's limits, a check that the state will fit, and a look into a live room. Then ask in plain words:</p>
+        <div class="code">
+<pre><code>Turn this into a drawing-and-guessing game for up to 8 players</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <p>For an agent outside the template, the whole SDK documentation is one Markdown file it can read.</p>
+        <ul class="links">
+          <li><a href="https://github.com/Team-Game-Box/template#2-build-your-game-with-an-ai-agent">How the template works with agents</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk.en.md">SDK docs as one file</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="sdk">
+        <h3>Add the SDK to your game</h3>
+        <p>Already have a browser game? Install the SDK and connect with your game's public key. It is typed, has no dependencies, and works in browsers and in Node 22+. You get the key from the template (<code>pnpm register</code>) or from the dashboard.</p>
+        <div class="code">
+<pre><code>pnpm add @team-game-box/sdk
+
+<span class="c">// in your code</span>
+import { TGB } from "@team-game-box/sdk";
+const tgb = await TGB.connect({ key: "tgb_pk_..." });</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <p>No build step? Load it as a module from <code>https://tgb.kovalev.app/sdk/tgb.js</code>.</p>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/">Getting started</a></li>
+          <li><a href="https://github.com/Team-Game-Box/sdk">SDK repository</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk/reference/">Reference</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== Line 2: Play together ===== -->
+    <section class="line l2" aria-labelledby="line-play">
+      <header>
+        <h2 id="line-play"><span>Line 2</span>Play together</h2>
+        <p>The part TGB exists for: people in one room, one shared game.</p>
+      </header>
+
+      <article class="station" id="rooms">
+        <h3>Rooms and shared state</h3>
+        <p>A room has a four-letter code, up to 32 players and one JSON state. Players are anonymous and the browser remembers them. Only the host changes the state; everyone else sends actions to the host. If the host leaves, TGB picks a new one and the game continues from the same state.</p>
+        <div class="code">
+<pre><code>await tgb.player("Ann");
+const room = await tgb.createRoom({ state: { round: 1 } }); <span class="c">// or tgb.joinRoom("KQZT")</span>
+
+render(room.state);              <span class="c">// draw first...</span>
+room.on("state", render);        <span class="c">// ...then subscribe</span>
+room.on("message", (data, from) => {
+  if (room.isHost) room.updateState({ last: { [from]: data.guess } });
+});
+room.sendToHost({ guess: "cat" });</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/rooms/">Rooms and state</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk/connection/">Connection and coming back</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="screen">
+        <h3>Big screen and phones</h3>
+        <p>For games like Jackbox: a TV or laptop runs the room, phones are the controllers. The screen is the host but not a player. If it goes away, the game waits for it, and no phone takes over.</p>
+        <div class="code">
+<pre><code><span class="c">// on the big screen</span>
+const room = (await tgb.resumeScreenRoom()) ?? (await tgb.createScreenRoom({ maxPlayers: 12 }));
+showQrCode(room.joinLink("https://example.com/play/"));
+
+<span class="c">// on a phone that opened the link</span>
+const code = roomCodeFromLink(); <span class="c">// import it from "@team-game-box/sdk"</span>
+await tgb.player("Ann");
+const room = await tgb.joinRoom(code);
+room.sendToHost({ vote: "cat" });</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/screen/">Shared screen</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="design">
+        <h3>Design within the limits</h3>
+        <p>A game that fits these numbers fits TGB. The design page shows how to keep state small, why timers come from deadlines kept in the state, and what to send as a message rather than as state.</p>
+        <dl class="limits">
+          <div><dt>32</dt><dd>players per room</dd></div>
+          <div><dt>2 MB</dt><dd>room state</dd></div>
+          <div><dt>300 / s</dt><dd>messages per player</dd></div>
+          <div><dt>3000 / min</dt><dd>HTTP requests per key</dd></div>
+        </dl>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/design/">Designing a game</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk/security/">Security</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== Line 3: Remember ===== -->
+    <section class="line l3" aria-labelledby="line-remember">
+      <header>
+        <h2 id="line-remember"><span>Line 3</span>Remember</h2>
+        <p>Things that outlive a room.</p>
+      </header>
+
+      <article class="station" id="storage">
+        <h3>Store data</h3>
+        <p>JSON documents in collections you declare for the game, such as a word list or levels. Query by field, sort, page. The last write wins and there are no transactions, so let only the host write, or give each player their own document.</p>
+        <div class="code">
+<pre><code>const words = tgb.storage.collection&lt;{ word: string; level: string }&gt;("words");
+await words.put("w1", { word: "cat", level: "easy" });
+const easy = await words.find({ where: { level: "easy" }, limit: 20 });</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/storage/#game-storage">Game storage</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="leaderboards">
+        <h3>Records and leaderboards</h3>
+        <p>Declare a board and which way is better: higher scores or lower times. TGB keeps each player's best result, and gives the top list and a player's rank.</p>
+        <div class="code">
+<pre><code>const board = tgb.leaderboards.board("main");
+await tgb.player("Ann");
+const { best, improved } = await board.submit(120);
+const top = await board.top({ limit: 10 });</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/sdk/storage/#leaderboards">Leaderboards</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="avatars">
+        <h3>Avatars from a nickname</h3>
+        <p>A picture from any name: the same name always gives the same picture, so there is nothing to store. It is a separate service and needs no key. Sizes are 16 to 512 px, shapes are <code>square</code>, <code>rounded</code>, <code>squircle</code> and <code>circle</code>.</p>
+        <div class="code">
+<pre><code>&lt;img src="https://avatars.kovalev.app/animals/Dima.svg?size=64&amp;shape=circle" alt=""&gt;</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://avatars.kovalev.app/">Try it and copy a link</a></li>
+          <li><a href="https://github.com/Team-Game-Box/avatars">Repository</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== Line 4: Ship ===== -->
+    <section class="line l4" aria-labelledby="line-ship">
+      <header>
+        <h2 id="line-ship"><span>Line 4</span>Ship</h2>
+        <p>From your laptop to people who are not in your room.</p>
+      </header>
+
+      <article class="station" id="publish">
+        <h3>Put it online</h3>
+        <p>A TGB game is a static site, so any static host works. With the template and Vercel, add <code>VITE_TGB_KEY</code> (the public key from <code>.env.local</code>) to the project's environment variables. Then deploy and tell TGB which site may use the key.</p>
+        <div class="code">
+<pre><code>pnpm dlx vercel --prod
+pnpm origins https://my-game.vercel.app</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <p>On other hosting: <code>pnpm build</code>, upload <code>dist/</code>, run <code>pnpm origins</code> with your address.</p>
+        <ul class="links">
+          <li><a href="https://github.com/Team-Game-Box/template#3-publish-on-vercel">Publishing steps</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="dashboard">
+        <h3>Manage it in the dashboard</h3>
+        <p>Register games, change features, public key scopes and allowed sites, replace keys and watch live rooms. You sign in with a passkey: no password, no username.</p>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/dashboard/">Open the dashboard</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/api/games/#developer-dashboard-and-accounts">Dashboard and accounts</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/api/">HTTP API</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="catalog">
+        <h3>List it in the catalog</h3>
+        <p>The catalog shows games that live on their authors' own sites. Yours stays on your site; TGB lists it after a moderator approves the entry. Once a day the server opens your game's address. If it fails three times in a row, the game is hidden until it opens again.</p>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/docs/api/catalog/">Catalog: statuses and rules</a></li>
+          <li><a href="https://tgb.kovalev.app/games/">See the catalog</a></li>
+        </ul>
+      </article>
+
+      <article class="station" id="status">
+        <h3>Check the status</h3>
+        <p>One address, two answers: a status page for people, and JSON for monitoring and scripts. It reports the API, the database and rooms.</p>
+        <div class="code">
+<pre><code>curl https://tgb.kovalev.app/health</code></pre>
+          <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
+        </div>
+        <ul class="links">
+          <li><a href="https://tgb.kovalev.app/health?format=html">Status page</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/api/more/#status-get-health">What it returns</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="repos" aria-labelledby="repos-title">
+      <h2 id="repos-title">Open repositories</h2>
+      <ul class="repo-grid">
+        <li><a href="https://github.com/Team-Game-Box/sdk"><strong>sdk</strong><span>The SDK, MIT license. On npm as <code>@team-game-box/sdk</code>.</span></a></li>
+        <li><a href="https://github.com/Team-Game-Box/template"><strong>template</strong><span>A starter game with agent files and an MCP server.</span></a></li>
+        <li><a href="https://github.com/Team-Game-Box/avatars"><strong>avatars</strong><span>The service behind avatars.kovalev.app.</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Team Game Box: a platform for team and party games. <a href="https://tgb.kovalev.app/">tgb.kovalev.app</a></p>
+    <p>Code examples were checked against SDK 0.2.0.</p>
+  </footer>
+</div>
+</body>
+</html>
