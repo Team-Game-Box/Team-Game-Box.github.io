@@ -113,11 +113,11 @@
         <h3>Начать с шаблона</h3>
         <p>Рабочая многопользовательская игра (Fastest Finger, «Кто быстрее») на Vite и TypeScript. Одна команда регистрирует вашу игру в TGB и сохраняет ключи. Откройте её в двух окнах браузера, и вы уже играете сами с собой. Нужен Node.js 20+.</p>
         <div class="code">
-<pre><code>pnpm dlx degit Team-Game-Box/template my-game
-cd my-game
-pnpm install
-pnpm register "My Game"   <span class="c"># регистрирует игру, сохраняет ключи</span>
-pnpm dev                  <span class="c"># http://localhost:5173</span></code></pre>
+<pre><code><span class="f">pnpm</span> <span class="s">dlx</span> <span class="s">degit</span> <span class="s">Team-Game-Box/template</span> <span class="s">my-game</span>
+<span class="f">cd</span> <span class="s">my-game</span>
+<span class="f">pnpm</span> <span class="s">install</span>
+<span class="f">pnpm</span> <span class="s">register</span> <span class="s">"My Game"</span>   <span class="c"># регистрирует игру, сохраняет ключи</span>
+<span class="f">pnpm</span> <span class="s">dev</span>                  <span class="c"># http://localhost:5173</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -130,7 +130,7 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
         <h3>Отдать задачу ИИ-агенту</h3>
         <p>У TGB есть MCP-сервер по адресу <code>https://tgb.kovalev.app/mcp</code>: на вашей машине ничего не запускается, агент подключается по адресу. Он отдаёт агенту документацию, проверку, влезает ли состояние в лимит, а с ключом игры ещё и настройки игры и просмотр живой комнаты. В шаблоне он уже подключён, там же <code>AGENTS.md</code> и навык для Claude Code. Без ключа работают документация и проверка состояния:</p>
         <div class="code">
-<pre><code>claude mcp add --transport http tgb https://tgb.kovalev.app/mcp</code></pre>
+<pre><code><span class="f">claude</span> <span class="s">mcp</span> <span class="s">add</span> <span class="s">--transport</span> <span class="s">http</span> <span class="s">tgb</span> <span class="s">https://tgb.kovalev.app/mcp</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <p>Дальше просто попросите словами, например: <em>Преврати это в игру «рисуй и угадывай» на 8 игроков.</em> Codex, Cursor и другие подключаются так же.</p>
@@ -144,11 +144,11 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
         <h3>Подключить SDK к своей игре</h3>
         <p>Уже есть браузерная игра? Поставьте SDK и подключитесь публичным ключом игры. SDK с типами, без зависимостей, работает в браузерах и в Node 22+. Ключ дадут шаблон (<code>pnpm register</code>) или кабинет.</p>
         <div class="code">
-<pre><code>pnpm add @team-game-box/sdk
+<pre><code><span class="f">pnpm</span> <span class="s">add</span> <span class="s">@team-game-box/sdk</span>
 
 <span class="c">// в вашем коде</span>
-import { TGB } from "@team-game-box/sdk";
-const tgb = await TGB.connect({ key: "tgb_pk_..." });</code></pre>
+<span class="k">import</span> { TGB } <span class="k">from</span> <span class="s">"@team-game-box/sdk"</span>;
+<span class="k">const</span> <span class="n">tgb</span> <span class="k">=</span> <span class="k">await</span> <span class="n">TGB</span><span class="f">.connect</span>({ key<span class="k">:</span> <span class="s">"tgb_pk_..."</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <p>Нет сборки? Подключите модулем с <code>https://tgb.kovalev.app/sdk/tgb.js</code>.</p>
@@ -171,15 +171,15 @@ const tgb = await TGB.connect({ key: "tgb_pk_..." });</code></pre>
         <h3>Комнаты и общее состояние</h3>
         <p>У комнаты код из четырёх букв, до 32 игроков и одно состояние в JSON. Игроки анонимны, браузер их запоминает. Состояние меняет только хозяин, остальные отправляют ему действия. Если хозяин ушёл, TGB выберет нового, и игра продолжится с того же состояния.</p>
         <div class="code">
-<pre><code>await tgb.player("Ann");
-const room = await tgb.createRoom({ state: { round: 1 } }); <span class="c">// или tgb.joinRoom("KQZT")</span>
+<pre><code><span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> <span class="k">await</span> <span class="n">tgb</span><span class="f">.createRoom</span>({ state<span class="k">:</span> { round<span class="k">:</span> <span class="n">1</span> } }); <span class="c">// или tgb.joinRoom("KQZT")</span>
 
-render(room.state);              <span class="c">// сначала рисуем...</span>
-room.on("state", render);        <span class="c">// ...потом подписываемся</span>
-room.on("message", (data, from) => {
-  if (room.isHost) room.updateState({ last: { [from]: data.guess } });
+<span class="f">render</span>(<span class="n">room</span>.state);              <span class="c">// сначала рисуем...</span>
+<span class="n">room</span><span class="f">.on</span>(<span class="s">"state"</span>, render);        <span class="c">// ...потом подписываемся</span>
+<span class="n">room</span><span class="f">.on</span>(<span class="s">"message"</span>, (data, from) <span class="k">=&gt;</span> {
+  <span class="k">if</span> (<span class="n">room</span>.isHost) <span class="n">room</span><span class="f">.updateState</span>({ last<span class="k">:</span> { [from]<span class="k">:</span> <span class="n">data</span>.guess } });
 });
-room.sendToHost({ guess: "cat" });</code></pre>
+<span class="n">room</span><span class="f">.sendToHost</span>({ guess<span class="k">:</span> <span class="s">"cat"</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -193,14 +193,14 @@ room.sendToHost({ guess: "cat" });</code></pre>
         <p>Для игр вроде Jackbox: телевизор или ноутбук ведёт комнату, телефоны — пульты. Экран — хозяин, но не игрок. Если он пропал, игра ждёт его, и ни один телефон не становится хозяином.</p>
         <div class="code">
 <pre><code><span class="c">// на большом экране</span>
-const room = (await tgb.resumeScreenRoom()) ?? (await tgb.createScreenRoom({ maxPlayers: 12 }));
-showQrCode(room.joinLink("https://example.com/play/"));
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> (<span class="k">await</span> <span class="n">tgb</span><span class="f">.resumeScreenRoom</span>()) <span class="k">??</span> (<span class="k">await</span> <span class="n">tgb</span><span class="f">.createScreenRoom</span>({ maxPlayers<span class="k">:</span> <span class="n">12</span> }));
+<span class="f">showQrCode</span>(<span class="n">room</span><span class="f">.joinLink</span>(<span class="s">"https://example.com/play/"</span>));
 
 <span class="c">// на телефоне, открывшем ссылку</span>
-const code = roomCodeFromLink(); <span class="c">// импорт из "@team-game-box/sdk"</span>
-await tgb.player("Ann");
-const room = await tgb.joinRoom(code);
-room.sendToHost({ vote: "cat" });</code></pre>
+<span class="k">const</span> <span class="n">code</span> <span class="k">=</span> <span class="f">roomCodeFromLink</span>(); <span class="c">// импорт из "@team-game-box/sdk"</span>
+<span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> <span class="k">await</span> <span class="n">tgb</span><span class="f">.joinRoom</span>(code);
+<span class="n">room</span><span class="f">.sendToHost</span>({ vote<span class="k">:</span> <span class="s">"cat"</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -235,9 +235,9 @@ room.sendToHost({ vote: "cat" });</code></pre>
         <h3>Хранить данные</h3>
         <p>JSON-документы в таблицах, которые вы объявляете для игры: список слов, уровни. Можно искать по полям, сортировать, листать. Побеждает последняя запись, транзакций нет, поэтому пишите только от хозяина или давайте каждому игроку свой документ.</p>
         <div class="code">
-<pre><code>const words = tgb.storage.collection&lt;{ word: string; level: string }&gt;("words");
-await words.put("w1", { word: "cat", level: "easy" });
-const easy = await words.find({ where: { level: "easy" }, limit: 20 });</code></pre>
+<pre><code><span class="k">const</span> <span class="n">words</span> <span class="k">=</span> <span class="n">tgb</span><span class="f">.</span><span class="n">storage</span><span class="f">.collection</span>&lt;{ word<span class="k">:</span> <span class="n">string</span>; level<span class="k">:</span> <span class="n">string</span> }&gt;(<span class="s">"words"</span>);
+<span class="k">await</span> <span class="n">words</span><span class="f">.put</span>(<span class="s">"w1"</span>, { word<span class="k">:</span> <span class="s">"cat"</span>, level<span class="k">:</span> <span class="s">"easy"</span> });
+<span class="k">const</span> <span class="n">easy</span> <span class="k">=</span> <span class="k">await</span> <span class="n">words</span><span class="f">.find</span>({ where<span class="k">:</span> { level<span class="k">:</span> <span class="s">"easy"</span> }, limit<span class="k">:</span> <span class="n">20</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -249,10 +249,10 @@ const easy = await words.find({ where: { level: "easy" }, limit: 20 });</code></
         <h3>Рекорды и таблицы лидеров</h3>
         <p>Объявите таблицу и что лучше: больше очков или меньше времени. TGB хранит лучший результат каждого игрока и отдаёт топ и место игрока.</p>
         <div class="code">
-<pre><code>const board = tgb.leaderboards.board("main");
-await tgb.player("Ann");
-const { best, improved } = await board.submit(120);
-const top = await board.top({ limit: 10 });</code></pre>
+<pre><code><span class="k">const</span> <span class="n">board</span> <span class="k">=</span> <span class="n">tgb</span><span class="f">.</span><span class="n">leaderboards</span><span class="f">.board</span>(<span class="s">"main"</span>);
+<span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> { <span class="n">best</span>, <span class="n">improved</span> } <span class="k">=</span> <span class="k">await</span> <span class="n">board</span><span class="f">.submit</span>(<span class="n">120</span>);
+<span class="k">const</span> <span class="n">top</span> <span class="k">=</span> <span class="k">await</span> <span class="n">board</span><span class="f">.top</span>({ limit<span class="k">:</span> <span class="n">10</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -264,7 +264,7 @@ const top = await board.top({ limit: 10 });</code></pre>
         <h3>Аватарки по нику</h3>
         <p>Картинка по любому имени: одно и то же имя всегда даёт одну и ту же картинку, хранить ничего не нужно. Это отдельный сервис, ключ не нужен. Размер от 16 до 512 px, формы <code>square</code>, <code>rounded</code>, <code>squircle</code> и <code>circle</code>.</p>
         <div class="code">
-<pre><code>&lt;img src="https://avatars.kovalev.app/animals/Dima.svg?size=64&amp;shape=circle" alt=""&gt;</code></pre>
+<pre><code>&lt;<span class="s">img</span> <span class="f">src</span><span class="k">=</span><span class="s">"https://avatars.kovalev.app/animals/Dima.svg?size=64&amp;shape=circle"</span> <span class="f">alt</span><span class="k">=</span><span class="s">""</span>&gt;</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">
@@ -285,8 +285,8 @@ const top = await board.top({ limit: 10 });</code></pre>
         <h3>Выложить в сеть</h3>
         <p>Игра на TGB — статический сайт, подойдёт любой статический хостинг. С шаблоном и Vercel добавьте <code>VITE_TGB_KEY</code> (публичный ключ из <code>.env.local</code>) в переменные окружения проекта. Затем выкатите и скажите TGB, какому сайту можно пользоваться ключом.</p>
         <div class="code">
-<pre><code>pnpm dlx vercel --prod
-pnpm origins https://my-game.vercel.app</code></pre>
+<pre><code><span class="f">pnpm</span> <span class="s">dlx</span> <span class="s">vercel</span> <span class="s">--prod</span>
+<span class="f">pnpm</span> <span class="s">origins</span> <span class="s">https://my-game.vercel.app</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <p>На другом хостинге: <code>pnpm build</code>, загрузить <code>dist/</code>, выполнить <code>pnpm origins</code> со своим адресом.</p>
@@ -318,7 +318,7 @@ pnpm origins https://my-game.vercel.app</code></pre>
         <h3>Узнать статус</h3>
         <p>Один адрес, два ответа: страница статуса для людей и JSON для мониторинга и скриптов. Он показывает состояние API, базы и комнат.</p>
         <div class="code">
-<pre><code>curl https://tgb.kovalev.app/health</code></pre>
+<pre><code><span class="f">curl</span> <span class="s">https://tgb.kovalev.app/health</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
         <ul class="links">

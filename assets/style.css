@@ -16,6 +16,10 @@
   --fuchsia: #b020c0;
   --amber: #b8730a;
   --focus: #4f52e0;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-function: #8250df;
+  --code-constant: #0550ae;
   color-scheme: light;
 }
 
@@ -35,6 +39,10 @@
     --fuchsia: #e06cf0;
     --amber: #f0b14a;
     --focus: #a5b4fc;
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-function: #d2a8ff;
+    --code-constant: #79c0ff;
     color-scheme: dark;
   }
 }
@@ -54,6 +62,10 @@
   --fuchsia: #e06cf0;
   --amber: #f0b14a;
   --focus: #a5b4fc;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-function: #d2a8ff;
+  --code-constant: #79c0ff;
   color-scheme: dark;
 }
 
@@ -355,7 +367,12 @@ h1 {
   tab-size: 2;
 }
 .code pre code { font-size: inherit; }
+/* syntax colours, the spans come from tools/highlight.mjs */
 .code .c { color: var(--faint); }
+.code .k { color: var(--code-keyword); }
+.code .s { color: var(--code-string); }
+.code .f { color: var(--code-function); }
+.code .n { color: var(--code-constant); }
 .code .copy {
   position: absolute;
   top: 0.4rem;

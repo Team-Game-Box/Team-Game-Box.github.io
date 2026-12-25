@@ -8,7 +8,7 @@ English is at `/`, Russian at `/ru/`.
 
 ## How it is made
 
-Plain HTML and CSS with a little JavaScript. There is no build step, no dependencies, no analytics and no request to any other site.
+Plain HTML and CSS with a little JavaScript. The site has no build step, no dependencies, no analytics and no request to any other site.
 
 | Path | What |
 |---|---|
@@ -16,6 +16,7 @@ Plain HTML and CSS with a little JavaScript. There is no build step, no dependen
 | `404.html` | Not-found page (uses absolute paths, because it is served at any depth) |
 | `assets/style.css` | Styles, light and dark themes |
 | `assets/app.js` | Theme switch, Copy buttons, the "where are you starting from" route |
+| `tools/highlight.mjs` | Colours the code blocks inside the HTML. Run it after editing one (the command is at the top of the file) |
 | `assets/icon.svg`, `assets/og*.png` | Logo and the share images |
 
 Preview it locally:

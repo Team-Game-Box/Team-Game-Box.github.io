@@ -113,11 +113,11 @@
         <h3>Start from the template</h3>
         <p>A working multiplayer game (Fastest Finger) with Vite and TypeScript. One command registers your game on TGB and saves the keys. Open it in two browser windows and you are already playing against yourself. Needs Node.js 20+.</p>
         <div class="code">
-<pre><code>pnpm dlx degit Team-Game-Box/template my-game
-cd my-game
-pnpm install
-pnpm register "My Game"   <span class="c"># registers the game, saves the keys</span>
-pnpm dev                  <span class="c"># http://localhost:5173</span></code></pre>
+<pre><code><span class="f">pnpm</span> <span class="s">dlx</span> <span class="s">degit</span> <span class="s">Team-Game-Box/template</span> <span class="s">my-game</span>
+<span class="f">cd</span> <span class="s">my-game</span>
+<span class="f">pnpm</span> <span class="s">install</span>
+<span class="f">pnpm</span> <span class="s">register</span> <span class="s">"My Game"</span>   <span class="c"># registers the game, saves the keys</span>
+<span class="f">pnpm</span> <span class="s">dev</span>                  <span class="c"># http://localhost:5173</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -130,7 +130,7 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
         <h3>Hand it to an AI agent</h3>
         <p>TGB has an MCP server at <code>https://tgb.kovalev.app/mcp</code>: nothing runs on your machine, the agent connects by address. It gives the agent the documentation, a check that your state fits the limit and, with your game's key, the game's settings and a look into a live room. The template already has it set up, plus <code>AGENTS.md</code> and a Claude Code skill. Without a key the documentation and the state check work:</p>
         <div class="code">
-<pre><code>claude mcp add --transport http tgb https://tgb.kovalev.app/mcp</code></pre>
+<pre><code><span class="f">claude</span> <span class="s">mcp</span> <span class="s">add</span> <span class="s">--transport</span> <span class="s">http</span> <span class="s">tgb</span> <span class="s">https://tgb.kovalev.app/mcp</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <p>Then ask in plain words, for example: <em>Turn this into a drawing-and-guessing game for up to 8 players.</em> Codex, Cursor and others connect the same way.</p>
@@ -144,11 +144,11 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
         <h3>Add the SDK to your game</h3>
         <p>Already have a browser game? Install the SDK and connect with your game's public key. It is typed, has no dependencies, and works in browsers and in Node 22+. You get the key from the template (<code>pnpm register</code>) or from the dashboard.</p>
         <div class="code">
-<pre><code>pnpm add @team-game-box/sdk
+<pre><code><span class="f">pnpm</span> <span class="s">add</span> <span class="s">@team-game-box/sdk</span>
 
 <span class="c">// in your code</span>
-import { TGB } from "@team-game-box/sdk";
-const tgb = await TGB.connect({ key: "tgb_pk_..." });</code></pre>
+<span class="k">import</span> { TGB } <span class="k">from</span> <span class="s">"@team-game-box/sdk"</span>;
+<span class="k">const</span> <span class="n">tgb</span> <span class="k">=</span> <span class="k">await</span> <span class="n">TGB</span><span class="f">.connect</span>({ key<span class="k">:</span> <span class="s">"tgb_pk_..."</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <p>No build step? Load it as a module from <code>https://tgb.kovalev.app/sdk/tgb.js</code>.</p>
@@ -171,15 +171,15 @@ const tgb = await TGB.connect({ key: "tgb_pk_..." });</code></pre>
         <h3>Rooms and shared state</h3>
         <p>A room has a four-letter code, up to 32 players and one JSON state. Players are anonymous and the browser remembers them. Only the host changes the state; everyone else sends actions to the host. If the host leaves, TGB picks a new one and the game continues from the same state.</p>
         <div class="code">
-<pre><code>await tgb.player("Ann");
-const room = await tgb.createRoom({ state: { round: 1 } }); <span class="c">// or tgb.joinRoom("KQZT")</span>
+<pre><code><span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> <span class="k">await</span> <span class="n">tgb</span><span class="f">.createRoom</span>({ state<span class="k">:</span> { round<span class="k">:</span> <span class="n">1</span> } }); <span class="c">// or tgb.joinRoom("KQZT")</span>
 
-render(room.state);              <span class="c">// draw first...</span>
-room.on("state", render);        <span class="c">// ...then subscribe</span>
-room.on("message", (data, from) => {
-  if (room.isHost) room.updateState({ last: { [from]: data.guess } });
+<span class="f">render</span>(<span class="n">room</span>.state);              <span class="c">// draw first...</span>
+<span class="n">room</span><span class="f">.on</span>(<span class="s">"state"</span>, render);        <span class="c">// ...then subscribe</span>
+<span class="n">room</span><span class="f">.on</span>(<span class="s">"message"</span>, (data, from) <span class="k">=&gt;</span> {
+  <span class="k">if</span> (<span class="n">room</span>.isHost) <span class="n">room</span><span class="f">.updateState</span>({ last<span class="k">:</span> { [from]<span class="k">:</span> <span class="n">data</span>.guess } });
 });
-room.sendToHost({ guess: "cat" });</code></pre>
+<span class="n">room</span><span class="f">.sendToHost</span>({ guess<span class="k">:</span> <span class="s">"cat"</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -193,14 +193,14 @@ room.sendToHost({ guess: "cat" });</code></pre>
         <p>For games like Jackbox: a TV or laptop runs the room, phones are the controllers. The screen is the host but not a player. If it goes away, the game waits for it, and no phone takes over.</p>
         <div class="code">
 <pre><code><span class="c">// on the big screen</span>
-const room = (await tgb.resumeScreenRoom()) ?? (await tgb.createScreenRoom({ maxPlayers: 12 }));
-showQrCode(room.joinLink("https://example.com/play/"));
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> (<span class="k">await</span> <span class="n">tgb</span><span class="f">.resumeScreenRoom</span>()) <span class="k">??</span> (<span class="k">await</span> <span class="n">tgb</span><span class="f">.createScreenRoom</span>({ maxPlayers<span class="k">:</span> <span class="n">12</span> }));
+<span class="f">showQrCode</span>(<span class="n">room</span><span class="f">.joinLink</span>(<span class="s">"https://example.com/play/"</span>));
 
 <span class="c">// on a phone that opened the link</span>
-const code = roomCodeFromLink(); <span class="c">// import it from "@team-game-box/sdk"</span>
-await tgb.player("Ann");
-const room = await tgb.joinRoom(code);
-room.sendToHost({ vote: "cat" });</code></pre>
+<span class="k">const</span> <span class="n">code</span> <span class="k">=</span> <span class="f">roomCodeFromLink</span>(); <span class="c">// import it from "@team-game-box/sdk"</span>
+<span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> <span class="n">room</span> <span class="k">=</span> <span class="k">await</span> <span class="n">tgb</span><span class="f">.joinRoom</span>(code);
+<span class="n">room</span><span class="f">.sendToHost</span>({ vote<span class="k">:</span> <span class="s">"cat"</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -235,9 +235,9 @@ room.sendToHost({ vote: "cat" });</code></pre>
         <h3>Store data</h3>
         <p>JSON documents in collections you declare for the game, such as a word list or levels. Query by field, sort, page. The last write wins and there are no transactions, so let only the host write, or give each player their own document.</p>
         <div class="code">
-<pre><code>const words = tgb.storage.collection&lt;{ word: string; level: string }&gt;("words");
-await words.put("w1", { word: "cat", level: "easy" });
-const easy = await words.find({ where: { level: "easy" }, limit: 20 });</code></pre>
+<pre><code><span class="k">const</span> <span class="n">words</span> <span class="k">=</span> <span class="n">tgb</span><span class="f">.</span><span class="n">storage</span><span class="f">.collection</span>&lt;{ word<span class="k">:</span> <span class="n">string</span>; level<span class="k">:</span> <span class="n">string</span> }&gt;(<span class="s">"words"</span>);
+<span class="k">await</span> <span class="n">words</span><span class="f">.put</span>(<span class="s">"w1"</span>, { word<span class="k">:</span> <span class="s">"cat"</span>, level<span class="k">:</span> <span class="s">"easy"</span> });
+<span class="k">const</span> <span class="n">easy</span> <span class="k">=</span> <span class="k">await</span> <span class="n">words</span><span class="f">.find</span>({ where<span class="k">:</span> { level<span class="k">:</span> <span class="s">"easy"</span> }, limit<span class="k">:</span> <span class="n">20</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -249,10 +249,10 @@ const easy = await words.find({ where: { level: "easy" }, limit: 20 });</code></
         <h3>Records and leaderboards</h3>
         <p>Declare a board and which way is better: higher scores or lower times. TGB keeps each player's best result, and gives the top list and a player's rank.</p>
         <div class="code">
-<pre><code>const board = tgb.leaderboards.board("main");
-await tgb.player("Ann");
-const { best, improved } = await board.submit(120);
-const top = await board.top({ limit: 10 });</code></pre>
+<pre><code><span class="k">const</span> <span class="n">board</span> <span class="k">=</span> <span class="n">tgb</span><span class="f">.</span><span class="n">leaderboards</span><span class="f">.board</span>(<span class="s">"main"</span>);
+<span class="k">await</span> <span class="n">tgb</span><span class="f">.player</span>(<span class="s">"Ann"</span>);
+<span class="k">const</span> { <span class="n">best</span>, <span class="n">improved</span> } <span class="k">=</span> <span class="k">await</span> <span class="n">board</span><span class="f">.submit</span>(<span class="n">120</span>);
+<span class="k">const</span> <span class="n">top</span> <span class="k">=</span> <span class="k">await</span> <span class="n">board</span><span class="f">.top</span>({ limit<span class="k">:</span> <span class="n">10</span> });</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -264,7 +264,7 @@ const top = await board.top({ limit: 10 });</code></pre>
         <h3>Avatars from a nickname</h3>
         <p>A picture from any name: the same name always gives the same picture, so there is nothing to store. It is a separate service and needs no key. Sizes are 16 to 512 px, shapes are <code>square</code>, <code>rounded</code>, <code>squircle</code> and <code>circle</code>.</p>
         <div class="code">
-<pre><code>&lt;img src="https://avatars.kovalev.app/animals/Dima.svg?size=64&amp;shape=circle" alt=""&gt;</code></pre>
+<pre><code>&lt;<span class="s">img</span> <span class="f">src</span><span class="k">=</span><span class="s">"https://avatars.kovalev.app/animals/Dima.svg?size=64&amp;shape=circle"</span> <span class="f">alt</span><span class="k">=</span><span class="s">""</span>&gt;</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
@@ -285,8 +285,8 @@ const top = await board.top({ limit: 10 });</code></pre>
         <h3>Put it online</h3>
         <p>A TGB game is a static site, so any static host works. With the template and Vercel, add <code>VITE_TGB_KEY</code> (the public key from <code>.env.local</code>) to the project's environment variables. Then deploy and tell TGB which site may use the key.</p>
         <div class="code">
-<pre><code>pnpm dlx vercel --prod
-pnpm origins https://my-game.vercel.app</code></pre>
+<pre><code><span class="f">pnpm</span> <span class="s">dlx</span> <span class="s">vercel</span> <span class="s">--prod</span>
+<span class="f">pnpm</span> <span class="s">origins</span> <span class="s">https://my-game.vercel.app</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <p>On other hosting: <code>pnpm build</code>, upload <code>dist/</code>, run <code>pnpm origins</code> with your address.</p>
@@ -318,7 +318,7 @@ pnpm origins https://my-game.vercel.app</code></pre>
         <h3>Check the status</h3>
         <p>One address, two answers: a status page for people, and JSON for monitoring and scripts. It reports the API, the database and rooms.</p>
         <div class="code">
-<pre><code>curl https://tgb.kovalev.app/health</code></pre>
+<pre><code><span class="f">curl</span> <span class="s">https://tgb.kovalev.app/health</span></code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
         <ul class="links">
