@@ -333,6 +333,7 @@ h1 {
 .station ul { margin: 0.5rem 0 0; padding-left: 1.2rem; max-width: 68ch; }
 .station li { margin: 0.15rem 0; }
 .station p code, .station li code {
+  overflow-wrap: anywhere;
   padding: 0.05em 0.35em;
   border-radius: 4px;
   background: var(--code-bg);
