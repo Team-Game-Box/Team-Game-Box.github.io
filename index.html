@@ -128,14 +128,14 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
 
       <article class="station" id="agent">
         <h3>Hand it to an AI agent</h3>
-        <p>The template already holds what an agent needs. <code>AGENTS.md</code> is for Codex, Cursor and others. <code>CLAUDE.md</code> and a skill are for Claude Code. A small MCP server in the project (<code>pnpm mcp</code>) gives the agent the docs, your game's limits, a check that the state will fit, and a look into a live room. Then ask in plain words:</p>
+        <p>TGB has an MCP server at <code>https://tgb.kovalev.app/mcp</code>: nothing runs on your machine, the agent connects by address. It gives the agent the documentation, a check that your state fits the limit and, with your game's key, the game's settings and a look into a live room. The template already has it set up, plus <code>AGENTS.md</code> and a Claude Code skill. Without a key the documentation and the state check work:</p>
         <div class="code">
-<pre><code>Turn this into a drawing-and-guessing game for up to 8 players</code></pre>
+<pre><code>claude mcp add --transport http tgb https://tgb.kovalev.app/mcp</code></pre>
           <button class="btn copy" type="button"><span class="label">Copy</span><span class="done" aria-hidden="true">Copied</span></button>
         </div>
-        <p>For an agent outside the template, the whole SDK documentation is one Markdown file it can read.</p>
+        <p>Then ask in plain words, for example: <em>Turn this into a drawing-and-guessing game for up to 8 players.</em> Codex, Cursor and others connect the same way.</p>
         <ul class="links">
-          <li><a href="https://github.com/Team-Game-Box/template#2-build-your-game-with-an-ai-agent">How the template works with agents</a></li>
+          <li><a href="https://tgb.kovalev.app/docs/sdk/agents/">AI agents and the MCP server</a></li>
           <li><a href="https://tgb.kovalev.app/docs/sdk.en.md">SDK docs as one file</a></li>
         </ul>
       </article>

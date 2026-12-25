@@ -128,14 +128,14 @@ pnpm dev                  <span class="c"># http://localhost:5173</span></code><
 
       <article class="station" id="agent">
         <h3>Отдать задачу ИИ-агенту</h3>
-        <p>В шаблоне уже есть всё, что нужно агенту. <code>AGENTS.md</code> — для Codex, Cursor и других. <code>CLAUDE.md</code> и навык — для Claude Code. Небольшой MCP-сервер в проекте (<code>pnpm mcp</code>) отдаёт агенту документацию, лимиты вашей игры, проверку, поместится ли состояние, и просмотр живой комнаты. Дальше просто попросите словами:</p>
+        <p>У TGB есть MCP-сервер по адресу <code>https://tgb.kovalev.app/mcp</code>: на вашей машине ничего не запускается, агент подключается по адресу. Он отдаёт агенту документацию, проверку, влезает ли состояние в лимит, а с ключом игры ещё и настройки игры и просмотр живой комнаты. В шаблоне он уже подключён, там же <code>AGENTS.md</code> и навык для Claude Code. Без ключа работают документация и проверка состояния:</p>
         <div class="code">
-<pre><code>Преврати это в игру «рисуй и угадывай» на 8 игроков</code></pre>
+<pre><code>claude mcp add --transport http tgb https://tgb.kovalev.app/mcp</code></pre>
           <button class="btn copy" type="button"><span class="label">Копировать</span><span class="done" aria-hidden="true">Скопировано</span></button>
         </div>
-        <p>Агенту вне шаблона вся документация SDK доступна одним Markdown-файлом.</p>
+        <p>Дальше просто попросите словами, например: <em>Преврати это в игру «рисуй и угадывай» на 8 игроков.</em> Codex, Cursor и другие подключаются так же.</p>
         <ul class="links">
-          <li><a href="https://github.com/Team-Game-Box/template/blob/main/README.ru.md#2-делай-свою-игру-с-ии-агентом">Как шаблон работает с агентами</a></li>
+          <li><a href="https://tgb.kovalev.app/ru/docs/sdk/agents/">ИИ-агенты и MCP-сервер</a></li>
           <li><a href="https://tgb.kovalev.app/docs/sdk.md">Документация SDK одним файлом</a></li>
         </ul>
       </article>
